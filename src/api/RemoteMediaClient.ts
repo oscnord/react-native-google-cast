@@ -302,7 +302,7 @@ export default class RemoteMediaClient {
     handler: (progress: number, duration: number) => void,
     interval: number = 1
   ) {
-    Native.setProgressUpdateInterval(interval)
+    Native.setProgressUpdateInterval(interval).catch(() => {})
 
     const eventEmitter = new NativeEventEmitter(Native)
 
